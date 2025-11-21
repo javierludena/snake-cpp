@@ -1,0 +1,24 @@
+# Archivos compilados
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+
+# Directorios de Visual Studio
+.vs/
+x64/
+Debug/
+Release/
+*.user
+*.suo
+*.sln.docstates
+
+# Archivos temporales
+*.log
+*.tmp
+*.temp
+
+# Archivos de Visual Studio
+*.vcxproj.user
+*.sln.cache
