@@ -99,34 +99,40 @@ void Game::processInput() {
     }
 }
 
-// Actualiza la lógica del juego
+// TODO: Actualiza la lógica del juego
 void Game::update() {
-    // Movemos la serpiente
-    snake.move();
+    // TODO: Paso 1 - Mover la serpiente
+    // Pista: llama al método move() del objeto snake
+    // TODO: Escribe aquí
 
-    // Verificamos colisión con paredes
+    // TODO: Paso 2 - Verificar colisión con paredes
+    // Si hay colisión, establecer gameOver = true y return
+    // Pista: usa checkWallCollision()
     if (checkWallCollision()) {
-        gameOver = true;
-        return;
+        // TODO: Establecer gameOver a true
+        // TODO: return para salir de la función
     }
 
-    // Verificamos colisión consigo misma
+    // TODO: Paso 3 - Verificar colisión consigo misma
+    // Si hay colisión, establecer gameOver = true y return
+    // Pista: usa snake.checkSelfCollision()
     if (snake.checkSelfCollision()) {
-        gameOver = true;
-        return;
+        // TODO: Establecer gameOver a true
+        // TODO: return para salir de la función
     }
 
-    // Verificamos si la serpiente come la comida
+    // TODO: Paso 4 - Verificar si la serpiente come la comida
+    // Pista: Obtén la cabeza con snake.getHead() y compárala con food
     Point head = snake.getHead();
     if (head == food) {
-        snake.grow();      // Hacemos crecer la serpiente
-        score += 10;       // Aumentamos la puntuación
-        generateFood();    // Generamos nueva comida
+        // TODO: Hacer crecer la serpiente (usa snake.grow())
 
-        // Aumentamos ligeramente la velocidad (hacemos el juego más difícil)
-        if (speed > 30) {
-            speed -= 2;
-        }
+        // TODO: Aumentar la puntuación en 10
+
+        // TODO: Generar nueva comida (usa generateFood())
+
+        // TODO: (Opcional) Aumentar velocidad si speed > 30
+        // Disminuir speed en 2 para hacer el juego más rápido
     }
 }
 
