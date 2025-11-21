@@ -22,35 +22,44 @@ void Snake::setDirection(Direction newDirection) {
     currentDirection = newDirection;
 }
 
-// Mueve la serpiente un paso en la dirección actual
+// TODO: Mueve la serpiente un paso en la dirección actual
 void Snake::move() {
-    // Calculamos la nueva posición de la cabeza según la dirección
+    // TODO: Paso 1 - Obtén la posición actual de la cabeza
+    // Pista: usa body.front() para obtener el primer elemento del deque
     Point newHead = body.front();
 
+    // TODO: Paso 2 - Modifica newHead según la dirección actual
+    // Pista: Usa un switch con currentDirection
+    // - Si va UP (arriba): disminuye y (newHead.y--)
+    // - Si va DOWN (abajo): aumenta y (newHead.y++)
+    // - Si va LEFT (izquierda): disminuye x (newHead.x--)
+    // - Si va RIGHT (derecha): aumenta x (newHead.x++)
     switch (currentDirection) {
         case UP:
-            newHead.y--;
+            // TODO: Escribe aquí
             break;
         case DOWN:
-            newHead.y++;
+            // TODO: Escribe aquí
             break;
         case LEFT:
-            newHead.x--;
+            // TODO: Escribe aquí
             break;
         case RIGHT:
-            newHead.x++;
+            // TODO: Escribe aquí
             break;
     }
 
-    // Añadimos la nueva cabeza al frente
-    body.push_front(newHead);
+    // TODO: Paso 3 - Añade la nueva cabeza al frente del deque
+    // Pista: usa body.push_front(newHead)
+    // TODO: Escribe aquí
 
-    // Si no está creciendo, eliminamos la cola
+    // TODO: Paso 4 - Si no está creciendo, elimina la cola
+    // Si está creciendo, resetea el flag a false
+    // Pista: usa body.pop_back() para eliminar el último elemento
     if (!growing) {
-        body.pop_back();
+        // TODO: Eliminar la cola
     } else {
-        // Reseteamos el flag de crecimiento
-        growing = false;
+        // TODO: Resetear growing a false
     }
 }
 
@@ -69,19 +78,23 @@ const std::deque<Point>& Snake::getBody() const {
     return body;
 }
 
-// Verifica si la cabeza colisiona con el cuerpo
+// TODO: Verifica si la cabeza colisiona con el cuerpo
 bool Snake::checkSelfCollision() const {
+    // TODO: Paso 1 - Obtén la posición de la cabeza
+    // Pista: usa body.front()
     Point head = body.front();
 
-    // Comprobamos si la cabeza está en la misma posición que algún segmento del cuerpo
-    // Empezamos desde el índice 1 para saltarnos la cabeza
+    // TODO: Paso 2 - Recorre el cuerpo (sin incluir la cabeza) y compara con head
+    // Pista: Empieza el bucle en i = 1 (índice 1) para saltarte la cabeza
+    // Pista: Recorre hasta body.size()
+    // Pista: Si body[i] == head, hay colisión, devuelve true
     for (size_t i = 1; i < body.size(); i++) {
-        if (body[i] == head) {
-            return true; // Colisión detectada
-        }
+        // TODO: Compara body[i] con head
+        // Si son iguales, return true
     }
 
-    return false; // No hay colisión
+    // TODO: Paso 3 - Si llegaste aquí, no hay colisión
+    return false;
 }
 
 // Obtiene la dirección actual
