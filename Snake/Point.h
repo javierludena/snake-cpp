@@ -12,14 +12,20 @@ struct Point {
     // Constructor con parámetros
     Point(int x, int y) : x(x), y(y) {}
 
-    // Operador de igualdad para comparar dos puntos
+    // TODO: Implementar operador de igualdad para comparar dos puntos
+    // Este operador debe devolver true si ambos puntos tienen las mismas coordenadas x e y
+    // Pista: Compara this->x con other.x y this->y con other.y
     bool operator==(const Point& other) const {
-        return x == other.x && y == other.y;
+        // TODO: Escribe aquí tu código
+        return false;  // Reemplaza esto
     }
 
-    // Operador de desigualdad
+    // TODO: Implementar operador de desigualdad
+    // Pista: Puedes usar el operador == que acabas de implementar
+    // y simplemente negar el resultado con !
     bool operator!=(const Point& other) const {
-        return !(*this == other);
+        // TODO: Escribe aquí tu código
+        return true;  // Reemplaza esto
     }
 };
 
